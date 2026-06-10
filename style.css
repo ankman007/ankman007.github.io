@@ -1,4 +1,3 @@
-/* Base Reset & Styles */
 * {
     margin: 0;
     padding: 0;
@@ -10,13 +9,15 @@ body {
     background-color: #fcfdfc;
     color: #333;
     line-height: 1.6;
-    padding-bottom: 60px;
+    padding-bottom: 0px;
+    display: flex;         
+    flex-direction: column;   
+    min-height: 100vh;
 }
 
-/* Navigation Bar */
 .navbar {
     background-color: #6e7f6e;
-    padding: 15px 10%;
+    padding: 15px 20px; 
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -24,6 +25,15 @@ body {
     top: 0;
     z-index: 1000;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar-content {
+    display: flex;
+    justify-content: flex-end; 
+    align-items: center;
+    max-width: 800px; 
+    margin: 0 auto;
+    width: 100%;
 }
 
 .navbar .logo {
@@ -51,11 +61,12 @@ body {
     transform: scale(1.1);
 }
 
-/* Main Body Content */
 .container {
     max-width: 800px;
-    margin: 40px auto;
+    width: 100%;           
     padding: 0 20px;
+    margin: 50px auto;     
+    flex: 1;               
 }
 
 .hero-name {
@@ -66,7 +77,6 @@ body {
     color: #2e382e;
 }
 
-/* Fixed Body Social Rectangle Boxes */
 .social-boxes {
     display: flex;
     gap: 12px;
@@ -80,11 +90,11 @@ body {
     gap: 8px;
     padding: 4px 12px; 
     border: 1.5px solid #6e7f6e;
-    border-radius: 3px; /* Less rounded / sharper boxes */
+    border-radius: 3px; 
     text-decoration: none;
     color: #6e7f6e;
     font-weight: 500;
-    font-size: 0.88rem; /* Slighter size profile */
+    font-size: 0.88rem; 
     transition: all 0.2s ease;
 }
 
@@ -93,7 +103,6 @@ body {
     color: #fff;
 }
 
-/* Description Paragraphs */
 .description {
     margin-bottom: 40px;
 }
@@ -104,7 +113,6 @@ body {
     color: #4a554a;
 }
 
-/* Sections Common */
 .section-title {
     font-size: 1.4rem;
     font-weight: 700;
@@ -116,7 +124,6 @@ body {
     padding-bottom: 5px;
 }
 
-/* Fixed Experience Styles (No bullets, date on far right) */
 .exp-container {
     display: flex;
     flex-direction: column;
@@ -132,9 +139,9 @@ body {
 
 .exp-header {
     display: flex;
-    justify-content: space-between; /* Pushes date to the far right */
+    justify-content: space-between; 
     align-items: baseline;
-    flex-wrap: wrap; /* Prevents text overflow crashing on mobile layout */
+    flex-wrap: wrap; 
     gap: 5px 15px;
 }
 
@@ -156,11 +163,10 @@ body {
     font-size: 0.95rem;
 }
 
-/* Fixed Projects Spacing Styles */
 .projects-container {
     display: flex;
     flex-direction: column;
-    gap: 25px; /* Clean structured gap between project listings */
+    gap: 25px; 
 }
 
 .project-block {
@@ -187,13 +193,12 @@ body {
     margin-top: 2px;
 }
 
-/* Dynamic Articles Formatting (No underline, clean previews) */
 .pub-block {
     margin-bottom: 24px;
 }
 
 .pub-link {
-    text-decoration: none; /* No underline */
+    text-decoration: none; 
     display: inline-block;
 }
 
@@ -202,7 +207,7 @@ body {
     color: #2e382e;
     font-size: 1.1rem;
     transition: color 0.2s;
-    text-decoration: underline; /* Explicitly forced clean */
+    text-decoration: underline; 
 }
 
 .pub-link:hover .pub-title {
@@ -219,7 +224,7 @@ body {
     color: #5a665a;
     font-size: 0.92rem;
     display: -webkit-box;
-    -webkit-line-clamp: 2; /* Truncates long preview content cleanly */
+    -webkit-line-clamp: 2; 
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -272,4 +277,79 @@ body {
         margin-top: 2px;
         margin-bottom: 4px;
     }
+}
+
+.footer {
+    background-color: #6e7f6e;
+    color: #fff;
+    text-align: center;
+    padding: 20px 10%;
+    font-size: 0.9rem;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.05);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 800px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.bmc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: white;
+    color: #000000;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.bmc-link:hover {
+    background-color: #d1ddd1;
+    transform: scale(1.03);
+}
+
+.bmc-link i {
+    font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+.leetcode-icon {
+    height: 1.4rem;   
+    width: auto;
+    vertical-align: middle;
+    display: inline-block;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.navbar .leetcode-icon {
+    filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%);
+}
+
+.navbar .nav-links a:hover .leetcode-icon {
+    filter: invert(93%) sepia(6%) saturate(220%) hue-rotate(71deg) brightness(91%) contrast(91%);
+}
+
+.social-box .leetcode-icon {
+    height: 1rem;
+    margin-right: 2px;
+    filter: invert(50%) sepia(8%) saturate(693%) hue-rotate(71deg) brightness(93%) contrast(85%);
+}
+
+.social-box:hover .leetcode-icon {
+    filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%);
 }

@@ -15,34 +15,25 @@
 
 <body>
     <nav class="navbar">
-        <div class="nav-links">
-            <a href="https://www.linkedin.com/in/ankit-poudel007/" target="_blank" rel="noopener noreferrer"
-                title="LinkedIn">
-                <i class="fa-brands fa-linkedin"></i>
-            </a>
-
-            <a href="https://github.com/ankman007/" target="_blank" rel="noopener noreferrer" title="GitHub">
-                <i class="fa-brands fa-github"></i>
-            </a>
-
-            <a href="https://x.com/ankitpoudel_" target="_blank" rel="noopener noreferrer" title="Twitter / X">
-                <i class="fa-brands fa-x-twitter"></i>
-            </a>
-
-            <a href="https://leetcode.com/u/ankman007/" target="_blank" rel="noopener noreferrer" title="LeetCode">
-                <i class="fa-solid fa-code"></i>
-            </a>
-
-            <a href="https://medium.com/@ankitpoudel_" target="_blank" rel="noopener noreferrer" title="Medium">
-                <i class="fa-brands fa-medium"></i>
-            </a>
+        <div class="navbar-content">
+            <div class="nav-links">
+                <a href="https://www.linkedin.com/in/ankit-poudel007/" target="_blank" rel="noopener noreferrer"
+                    title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://github.com/ankman007/" target="_blank" rel="noopener noreferrer" title="GitHub"><i
+                        class="fa-brands fa-github"></i></a>
+                <a href="https://x.com/ankitpoudel_" target="_blank" rel="noopener noreferrer" title="Twitter / X"><i
+                        class="fa-brands fa-x-twitter"></i></a>
+                <a href="https://leetcode.com/u/ankman007/" target="_blank" rel="noopener noreferrer" title="LeetCode">
+                    <img src="public/leetcode.svg" alt="LeetCode" class="leetcode-icon">
+                </a>
+                <a href="https://medium.com/@ankitpoudel_" target="_blank" rel="noopener noreferrer" title="Medium">
+                    <i class="fa-brands fa-medium"></i></a>
+            </div>
         </div>
     </nav>
 
     <div class="container">
-
         <h1 class="hero-name">ANKIT POUDEL</h1>
-
         <div class="social-boxes">
             <a href="https://www.linkedin.com/in/ankit-poudel007/" target="_blank" rel="noopener noreferrer"
                 class="social-box">
@@ -55,7 +46,7 @@
                 <i class="fab fa-x-twitter"></i> Twitter
             </a>
             <a href="https://leetcode.com/u/ankman007/" target="_blank" rel="noopener noreferrer" class="social-box">
-                <i class="fa-solid fa-code"></i>LeetCode
+                <img src="public/leetcode.svg" alt="LeetCode" class="leetcode-icon"> LeetCode
             </a>
             <a href="https://medium.com/@ankitpoudel_" target="_blank" rel="noopener noreferrer" class="social-box">
                 <i class="fab fa-medium"></i> Medium
@@ -149,9 +140,14 @@
                 <div class="project-desc">Live, production-ready Django eCommerce platform using HTMX for smooth in-page
                     updates and Stripe for secure payment processing.</div>
             </div>
+
+            <a href="https://github.com/ankman007?tab=repositories" target="_blank" rel="noopener noreferrer" class="view-all-btn">
+                view all projects
+                <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.8rem; margin-left: 4px;"></i>
+            </a>
         </div>
 
-        <h2 class="section-title">ARTICLES AND WRITINGS:</h2>
+        <h2 class="section-title">ARTICLES & WRITINGS:</h2>
         <div id="publications-container">
             <p style="color: #6e7f6e; font-style: italic;">Loading articles...</p>
         </div>
@@ -164,11 +160,22 @@
                     <div class="exp-date">Jan 2024 - Jan 2025</div>
                 </div>
                 <div class="advocacy-text">
-                    Served as primary liaison and coordinator for digital literacy initiatives, managing stakeholder communications, logistics and regional engagement campaigns to bridge the gap between executive leadership and student bodies.
+                    Served as primary liaison and coordinator for digital literacy initiatives, managing stakeholder
+                    communications, logistics and regional engagement campaigns to bridge the gap between executive
+                    leadership and student bodies.
                 </div>
             </div>
         </div>
     </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div>&copy; 2026 ANKIT POUDEL. All rights reserved.</div>
+            <a href="https://buymeacoffee.com/ankitpoudel" target="_blank" rel="noopener noreferrer" class="bmc-link">
+                <i class="fas fa-coffee"></i> Buy Me a Coffee
+            </a>
+        </div>
+    </footer>
 
     <script src="app.js"></script>
 </body>
