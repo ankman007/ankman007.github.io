@@ -1,0 +1,44 @@
+# Ankit Poudel
+
+> Backend engineer in Kathmandu, Nepal (UTC+5:45). Builds Python backends and runs them in production. Currently a Backend Developer at EkGhanti Services, pursuing the AWS Solutions Architect Certification and open to remote work.
+
+Ankit works across the whole lifecycle, from architecture and APIs to deployment, Linux servers and Docker. Recent work covers call center systems built on Asterisk and pipelines that put LLMs to work on real workloads.
+
+- Languages and frameworks: Python, Django, Django REST Framework, FastAPI, TypeScript, Next.js
+- Data and background jobs: PostgreSQL, MySQL, Valkey, Celery
+- Infrastructure: Docker, Linux, Nginx, Gunicorn, Dokploy, AWS EC2 and S3
+- Contact: info.ankitpoudel@gmail.com
+
+## Experience
+
+- [EkGhanti Services](https://ekghanti.com.np/): Backend Developer, Jun 2026 – Present. Manages Linux servers and Docker-based production infrastructure for call center telephony software built on Asterisk. Handles deployments, Nginx/Gunicorn configuration and production issues.
+- [Treabrolabs](https://treabrolabs.com/): Backend Engineer, Oct 2025 – Jan 2026. Built the backend for an AI chatbot widget that a website installs with one HTML snippet: the APIs, the PostgreSQL schema and the deployment on AWS EC2 and S3.
+- CodeSQAD: Frontend Intern, May 2024 – Jul 2024. Turned Figma designs into components and connected them to REST APIs with Redux Toolkit.
+- [Code for Change (CFC)](https://www.codeforchangenepal.com/): College Representative (volunteer), Jan 2024 – Jan 2025. Coordinated digital literacy initiatives between the organization's leadership and students.
+
+## Projects
+
+- [WidgetDesk](https://widgetdesk.ankit-poudel.com.np): Customer engagement platform for businesses. One website snippet adds live chat, and the team answers every conversation from a shared inbox. Includes chat bots, meeting booking, SMS broadcasts, product tours, NPS surveys, custom reports and sync with HubSpot and Salesforce. Built with Django, DRF, Channels, PostgreSQL, Valkey, Docker and Dokploy.
+- [Anatomy Studio](https://anatomy-studio.ankit-poudel.com.np): Free 3D anatomy atlas for students preparing for practical exams, with guided tours and recall practice. For education only, not clinical use. Built with Next.js, TypeScript, PostgreSQL, Three.js and Podman.
+- [Ecommerce Store](https://ecommerce-store.ankit-poudel.com.np): Live online store with real users. Every paid order is fulfilled exactly once, even when a payment confirmation goes missing. Built with Django, MySQL, Stripe, Celery and HTMX.
+- [All projects on GitHub](https://github.com/ankman007?tab=repositories): Source code for his public projects.
+
+## Writing
+
+- [Articles on Medium](https://medium.com/@ankitpoudel_): Posts on Python, Django, LangChain and LLMs.
+- [Medium RSS feed](https://medium.com/feed/@ankitpoudel_): The latest posts in a machine-readable format.
+
+## Profiles
+
+- [Portfolio](https://portfolio.ankit-poudel.com.np/): The website this file describes.
+- [GitHub](https://github.com/ankman007)
+- [LinkedIn](https://www.linkedin.com/in/ankit-poudel007/)
+- [LeetCode](https://leetcode.com/u/ankman007/)
+- [X](https://x.com/ankitpoudel_)
+
+## Optional
+
+- [Letterboxd](https://letterboxd.com/ankitxo/): Films he has watched and reviewed. Also available as an [RSS feed](https://letterboxd.com/ankitxo/rss/).
+- [Chess.com](https://www.chess.com/member/lightsongthebold): Chess profile. Ratings are available as [JSON](https://api.chess.com/pub/player/lightsongthebold/stats).
+- [Instagram](https://www.instagram.com/_ankeet7/)
+- [Buy Me a Coffee](https://buymeacoffee.com/ankitpoudel)
