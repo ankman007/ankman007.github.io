@@ -137,12 +137,25 @@ section {
     padding-block: 72px;
 }
 
+/* The hills take what is left of the first screen, below the 49px header */
 .hero {
-    padding-block: 72px 0;
+    display: flex;
+    flex-direction: column;
+    min-height: min(100svh - 49px, 1060px);
+    padding-block: clamp(28px, 4svh, 72px) 0;
+}
+
+.hero > .wrap {
+    width: 100%;
+}
+
+.hero .credits {
+    margin-top: 24px;
 }
 
 #hills {
-    height: 320px;
+    flex: 1 0 200px;
+    height: 200px;
     margin-top: 24px;
 }
 
@@ -176,7 +189,7 @@ h3 a {
 }
 
 .tagline {
-    margin-block: 16px 36px;
+    margin-block: 12px 28px;
     max-width: 13em;
     font-size: clamp(2.5rem, 1.5rem + 4.6vw, 5.25rem);
     font-weight: 300;
@@ -186,7 +199,7 @@ h3 a {
 }
 
 .intro {
-    max-width: 60ch;
+    max-width: 66ch;
     color: var(--text-soft);
 }
 
@@ -436,10 +449,12 @@ h3 a {
     }
 
     .hero {
+        min-height: 0;
         padding-block: 40px 0;
     }
 
     #hills {
+        flex: none;
         height: 230px;
     }
 
