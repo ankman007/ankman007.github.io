@@ -140,12 +140,15 @@ section {
 /* The request path glows in a field of faint dots behind the text */
 .hero {
     position: relative;
+    display: grid;
+    align-items: center;
     min-height: min(100svh - 49px, 1060px);
-    padding-block: clamp(28px, 5svh, 72px) 96px;
+    padding-block: 28px 72px;
 }
 
 .hero .wrap {
     position: relative;
+    width: 100%;
 }
 
 .hero canvas {
