@@ -65,7 +65,7 @@ async function showPosts() {
 
 function highlightNav() {
   const links = [...document.querySelectorAll(".site-header nav a")];
-  const sections = [...document.querySelectorAll("main section")];
+  const sections = [...document.querySelectorAll("main section, footer")];
   const header = document.querySelector(".site-header");
   const update = () => {
     header.classList.toggle("at-top", window.scrollY < 8);
