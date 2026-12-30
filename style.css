@@ -402,15 +402,6 @@ h3 a {
     font-size: 1.75rem;
 }
 
-.site-footer .credits {
-    columns: 2;
-    column-gap: 72px;
-}
-
-.site-footer .credits > div {
-    break-inside: avoid;
-}
-
 .end {
     display: flex;
     justify-content: space-between;
@@ -422,10 +413,6 @@ h3 a {
     .job,
     .project {
         grid-template-columns: minmax(0, 1fr);
-    }
-
-    .site-footer .credits {
-        columns: 1;
     }
 }
 
