@@ -249,6 +249,12 @@ h3 a {
     border-radius: 14px;
 }
 
+.project figcaption {
+    margin-top: 8px;
+    color: var(--sage);
+    font: 0.75rem/1.5 var(--mono);
+}
+
 .item p {
     margin-top: 8px;
     color: var(--text-soft);
