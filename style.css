@@ -360,11 +360,6 @@ h3 a {
     font-size: 0.8125rem;
 }
 
-.credits cite {
-    font-family: var(--serif);
-    font-size: 1.15em;
-}
-
 .link-list {
     display: flex;
     flex-wrap: wrap;

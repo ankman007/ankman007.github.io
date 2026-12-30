@@ -63,27 +63,6 @@ async function showPosts() {
   document.getElementById("posts").replaceChildren(...rows);
 }
 
-async function showLastFilm() {
-  // Reviews are titled "Sinners, 2025 - ★★★★ (contains spoilers)"; lists don't match and are skipped.
-  const pattern = /^(.+), (\d{4})(?: - ([★½]+))?(?: \(contains spoilers\))?$/;
-  for (const item of await getFeed("https://letterboxd.com/ankitxo/rss/")) {
-    const match = decode(item.title).match(pattern);
-    if (!match) continue;
-    const link = externalLink("", item.link);
-    const title = document.createElement("cite");
-    title.textContent = match[1];
-    link.append(title, ` (${match[2]})`);
-    document.getElementById("film").replaceChildren(link, match[3] ? ` · ${match[3]}` : "");
-    return;
-  }
-}
-
-async function showChessRating() {
-  const stats = await getJson("https://api.chess.com/pub/player/lightsongthebold/stats");
-  const rating = stats.chess_rapid?.last?.rating;
-  if (rating) document.getElementById("chess").textContent = `${rating} on `;
-}
-
 function highlightNav() {
   const links = [...document.querySelectorAll(".site-header nav a")];
   const sections = [...document.querySelectorAll("main section")];
@@ -246,6 +225,6 @@ highlightNav();
 startHills();
 new ResizeObserver(drawDots).observe(document.getElementById("dots").parentElement);
 startCopy();
-for (const load of [showPosts, showLastFilm, showChessRating, showCounts]) {
+for (const load of [showPosts, showCounts]) {
   load().catch((error) => console.warn(error));
 }
