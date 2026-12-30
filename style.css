@@ -137,36 +137,33 @@ section {
     padding-block: 72px;
 }
 
-/* The hills and the mountain lie behind the text and end with the first screen */
+/* The request path stands beside the text, below the headline */
 .hero {
     position: relative;
     min-height: min(100svh - 49px, 1060px);
-    padding-block: clamp(28px, 5svh, 72px) 230px;
-}
-
-.hero > .wrap {
-    position: relative;
-    z-index: 1;
-    pointer-events: none;
-}
-
-.hero > .wrap > * {
-    width: fit-content;
-    pointer-events: auto;
+    padding-block: clamp(28px, 5svh, 72px) 72px;
 }
 
 .hero .intro {
-    max-width: 34em;
+    max-width: 28em;
 }
 
 .hero .credits {
     margin-top: 24px;
 }
 
-#hills {
+.path {
     position: absolute;
-    inset: 0;
-    height: 100%;
+    top: 61%;
+    left: calc(50% + 20px);
+    width: min(50vw - 50px, 730px);
+    translate: 0 -36%;
+}
+
+.path span {
+    position: absolute;
+    translate: -50% 0;
+    font: 0.875rem/1 var(--mono);
 }
 
 h1,
@@ -439,17 +436,36 @@ h3 a {
     }
 }
 
-@media (max-width: 1000px) {
-    /* No room beside the text: ordinary hills below it */
-    .hero {
-        min-height: 0;
-        padding-bottom: 0;
+@media (max-width: 1240px) {
+    .path {
+        right: 24px;
+        left: auto;
+        width: 42vw;
     }
 
-    #hills {
-        position: static;
-        height: 260px;
-        margin-top: 24px;
+    .path span {
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 1000px) {
+    /* No room beside the text: the path goes below it */
+    .hero {
+        min-height: 0;
+        padding-bottom: 48px;
+    }
+
+    .hero .intro {
+        max-width: 34em;
+    }
+
+    .path {
+        position: relative;
+        inset: auto;
+        width: auto;
+        max-width: 640px;
+        margin: 40px 24px 0;
+        translate: none;
     }
 }
 
@@ -473,11 +489,15 @@ h3 a {
     }
 
     .hero {
-        padding-block: 40px 0;
+        padding-block: 40px;
     }
 
-    #hills {
-        height: 230px;
+    .path {
+        margin-inline: 18px;
+    }
+
+    .path span:first-of-type {
+        translate: -30% 0;
     }
 
     .figures {
