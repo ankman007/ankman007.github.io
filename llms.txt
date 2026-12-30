@@ -13,7 +13,7 @@ Ankit works across the whole lifecycle, from architecture and APIs to deployment
 
 - [EkGhanti Services](https://ekghanti.com.np/): Backend Developer, Jun 2026 – Present. Manages Linux servers and Docker-based production infrastructure for call center telephony software built on Asterisk. Handles deployments, Nginx/Gunicorn configuration and production issues.
 - [Treabrolabs](https://treabrolabs.com/): Backend Engineer, Oct 2025 – Jan 2026. Built the backend for an AI chatbot widget that a website installs with one HTML snippet: the APIs, the PostgreSQL schema and the deployment on AWS EC2 and S3.
-- CodeSQAD: Frontend Intern, May 2024 – Jul 2024. Turned Figma designs into components and connected them to REST APIs with Redux Toolkit.
+- CodeSQAD: Frontend Intern, May 2024 – Jul 2024. Integrated multiple RESTful APIs into frontend components with Redux Toolkit for real-time data synchronization and dynamic backend-driven UI rendering.
 
 ## Projects
 
