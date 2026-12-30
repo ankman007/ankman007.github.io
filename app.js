@@ -134,7 +134,7 @@ function planPath(width, height) {
   const node = (name, color, x, y, radius) => ({ name, color, x: Math.round(x * columns), y: Math.round(y), radius });
   const nodes = wide
     ? [
-        node("Nginx", "#a9d3b4", 0.44, low, 3.2),
+        node("Nginx", "#a9d3b4", 0.47, low, 3.2),
         node("Django", "#f4c64f", 0.66, rows * 0.68, 8.3),
         node("PostgreSQL", "#a9d3b4", 0.9, rows * 0.36, 6.6),
         node("Redis", "#f08a6c", 0.94, rows * 0.7, 4.2),

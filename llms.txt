@@ -18,7 +18,7 @@ Ankit works across the whole lifecycle, from architecture and APIs to deployment
 ## Projects
 
 - [WidgetDesk](https://widgetdesk.ankit-poudel.com.np): Customer engagement platform for businesses. One website snippet adds live chat, and the team answers every conversation from a shared inbox. Includes chat bots, meeting booking, SMS broadcasts, product tours, NPS surveys, custom reports and sync with HubSpot and Salesforce. Built with Django, DRF, Channels, PostgreSQL, Valkey, Docker and Dokploy.
-- [Anatomy Studio](https://anatomy-studio.ankit-poudel.com.np): Free 3D anatomy atlas for students preparing for practical exams, with guided tours and recall practice. For education only, not clinical use. Built with Next.js, TypeScript, PostgreSQL, Three.js and Podman.
+- [Anatomy Studio](https://anatomy-studio.ankit-poudel.com.np): Free 3D anatomy atlas for students preparing for practical exams, with guided tours and recall practice. For education only. Built with Next.js, TypeScript, PostgreSQL, Three.js and Podman.
 - [Ecommerce Store](https://ecommerce-store.ankit-poudel.com.np): Live online store with real users. Every paid order is fulfilled exactly once, even when a payment confirmation goes missing. Built with Django, MySQL, Stripe, Celery and HTMX.
 - [Profile MCP](https://mcp.ankit-poudel.com.np/): MCP server that lets ChatGPT, Claude and other AI apps look up his work, films, books and music, or book a call with him. Address: https://mcp.ankit-poudel.com.np/mcp. Built with TypeScript on Cloudflare Workers.
 - [All projects on GitHub](https://github.com/ankman007?tab=repositories): Source code for his public projects.
