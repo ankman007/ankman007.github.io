@@ -270,55 +270,37 @@ function startPath() {
   }).observe(canvas);
 }
 
-const figures = [...document.querySelectorAll("[data-count]")];
-
-/** One dot for each film, song, book, repo, pull request and post. */
-function drawDots() {
-  const canvas = document.getElementById("dots");
-  const colors = figures.flatMap((figure) =>
-    Array(Number(figure.textContent.replace(/\D/g, ""))).fill(getComputedStyle(figure).color),
-  );
-  const width = canvas.clientWidth;
-  const columns = Math.floor(width / (width > 480 ? 8 : 6));
-  const step = width / columns;
-  const height = Math.ceil(colors.length / columns) * step;
-  canvas.style.height = `${height}px`;
-  const pen = prepare(canvas, width, height);
-  colors.forEach((color, i) =>
-    dot(pen, ((i % columns) + 0.5) * step, (Math.floor(i / columns) + 0.5) * step, step * 0.33, color),
-  );
-}
-
-async function showCounts() {
-  const counts = await getJson("https://mcp.ankit-poudel.com.np/stats");
-  for (const figure of figures) {
-    const parts = figure.dataset.count.split(" ").map((name) => counts[name]);
-    if (parts.every(Number.isInteger)) figure.textContent = parts.reduce((a, b) => a + b).toLocaleString("en");
-  }
-  drawDots();
-}
-
 function startCopy() {
-  const button = document.querySelector(".copy button");
-  const code = document.querySelector(".copy code");
-  button.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(code.textContent);
-      button.textContent = "Copied";
-    } catch {
-      // No clipboard access: select the address so it can be copied by hand.
-      getSelection().selectAllChildren(code);
-      button.textContent = "Selected";
-    }
-    setTimeout(() => { button.textContent = "Copy"; }, 2000);
-  });
+  for (const button of document.querySelectorAll(".copy button")) {
+    const text = button.previousElementSibling;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(text.textContent);
+        button.textContent = "Copied";
+      } catch {
+        // No clipboard access: select the text so it can be copied by hand.
+        getSelection().selectAllChildren(text);
+        button.textContent = "Selected";
+      }
+      setTimeout(() => { button.textContent = "Copy"; }, 2000);
+    });
+  }
+}
+
+function startPicks() {
+  const question = document.querySelector(".ask .copy p");
+  const picks = document.querySelectorAll(".picks button");
+  for (const pick of picks) {
+    pick.addEventListener("click", () => {
+      question.textContent = pick.dataset.prompt;
+      for (const other of picks) other.setAttribute("aria-pressed", other === pick);
+    });
+  }
 }
 
 startClock();
 highlightNav();
 startPath();
-new ResizeObserver(drawDots).observe(document.getElementById("dots").parentElement);
 startCopy();
-for (const load of [showPosts, showCounts]) {
-  load().catch((error) => console.warn(error));
-}
+startPicks();
+showPosts().catch((error) => console.warn(error));

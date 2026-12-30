@@ -1,9 +1,9 @@
 :root {
-    --bg: #e6f1e9;
+    --bg: #dbece0;
     --text: #263026;
     --text-soft: #4a554a;
-    --sage: #566956;
-    --rule: #c0d3c5;
+    --sage: #4c6350;
+    --rule: #b3cbba;
     --deep: #173a2b;
     --mint: #a9d3b4;
     --yellow: #f4c64f;
@@ -304,38 +304,87 @@ h3 a {
     text-decoration: underline;
 }
 
-.figures {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 16px 14px;
-    margin-top: 24px;
+.card h3 {
+    margin-bottom: 12px;
+    color: var(--mint);
+    font: 0.8125rem/1.6 var(--mono);
 }
 
-.figures p {
-    font-size: 1rem;
+/* Even columns that start at the label's edge and end at the card's. Longer names run into the gap. */
+.logos {
+    --tile: 60px;
+    display: grid;
+    grid-template-columns: repeat(4, var(--tile));
+    justify-content: space-between;
+    gap: 28px 12px;
+    list-style: none;
+    font: 0.8125rem/1.4 var(--mono);
+    white-space: nowrap;
+}
+
+.logos span {
+    display: grid;
+    place-items: center;
+    width: var(--tile);
+    height: var(--tile);
+    margin-bottom: 8px;
+    background: #f2f8f3;
+    border-radius: 14px;
+}
+
+.logos svg {
+    width: 50%;
+    height: 50%;
+    fill: currentColor;
+}
+
+/* Sample questions, in line with the address above */
+.ask {
+    grid-column: 1 / -1;
+    row-gap: 12px;
+    column-gap: inherit;
+    align-items: end;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+}
+
+.ask .copy {
+    margin-top: 0;
+}
+
+.copy p {
+    flex: 1;
+    align-self: center;
+    padding: 8px 16px;
+    font-size: 1.125rem;
     line-height: 1.3;
 }
 
-.figures strong {
-    display: block;
-    font-size: 2.5rem;
-    font-weight: 300;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-    font-variant-numeric: lining-nums;
+.picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-block: 3px;
 }
 
-.films strong {
-    color: var(--mint);
+.picks button {
+    min-height: 44px;
+    padding-inline: 16px;
+    background: #2b5544;
+    border: 0;
+    border-radius: 22px;
+    color: #fff;
+    font: 1rem var(--serif);
+    cursor: pointer;
 }
 
-.songs strong {
-    color: var(--yellow);
+.picks button:hover {
+    background: #35644f;
 }
 
-.books strong {
-    color: var(--coral);
+.picks button[aria-pressed="true"] {
+    background: var(--yellow);
+    color: var(--deep);
 }
 
 .item .links {
@@ -441,11 +490,6 @@ h3 a {
         column-gap: 48px;
     }
 
-    .card .figures {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     /* Show the whole address, on two lines if needed */
     .copy code {
         white-space: normal;
@@ -500,6 +544,11 @@ h3 a {
         padding: 32px 18px;
     }
 
+    .logos {
+        --tile: 52px;
+        font-size: 0.6875rem;
+    }
+
     .copy code {
         padding-inline: 11px;
         font-size: 0.75rem;
@@ -526,6 +575,11 @@ h3 a {
 }
 
 @media (max-width: 374px) {
+    .logos {
+        --tile: 44px;
+        font-size: 0.625rem;
+    }
+
     .site-header a {
         font-size: 0.8125rem;
     }
