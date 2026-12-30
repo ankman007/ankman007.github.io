@@ -217,27 +217,11 @@ h3 a {
     border: 0;
 }
 
-/* Each picture is one path of dots: zero-length lines with round ends */
-.project svg {
+.project img {
     display: block;
     width: 100%;
+    height: auto;
     border-radius: 14px;
-    fill: none;
-    stroke: var(--deep);
-    stroke-linecap: round;
-    stroke-width: 0.72;
-}
-
-.mint {
-    background: var(--mint);
-}
-
-.coral {
-    background: var(--coral);
-}
-
-.yellow {
-    background: var(--yellow);
 }
 
 .item p {
