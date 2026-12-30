@@ -137,16 +137,26 @@ section {
     padding-block: 72px;
 }
 
-/* The hills take what is left of the first screen, below the 49px header */
+/* The hills and the mountain lie behind the text and end with the first screen */
 .hero {
-    display: flex;
-    flex-direction: column;
+    position: relative;
     min-height: min(100svh - 49px, 1060px);
-    padding-block: clamp(28px, 4svh, 72px) 0;
+    padding-block: clamp(28px, 5svh, 72px) 230px;
 }
 
 .hero > .wrap {
-    width: 100%;
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero > .wrap > * {
+    width: fit-content;
+    pointer-events: auto;
+}
+
+.hero .intro {
+    max-width: 34em;
 }
 
 .hero .credits {
@@ -154,9 +164,9 @@ section {
 }
 
 #hills {
-    flex: 1 0 200px;
-    height: 200px;
-    margin-top: 24px;
+    position: absolute;
+    inset: 0;
+    height: 100%;
 }
 
 h1,
@@ -199,7 +209,7 @@ h3 a {
 }
 
 .intro {
-    max-width: 66ch;
+    max-width: 60ch;
     color: var(--text-soft);
 }
 
@@ -429,6 +439,20 @@ h3 a {
     }
 }
 
+@media (max-width: 1000px) {
+    /* No room beside the text: ordinary hills below it */
+    .hero {
+        min-height: 0;
+        padding-bottom: 0;
+    }
+
+    #hills {
+        position: static;
+        height: 260px;
+        margin-top: 24px;
+    }
+}
+
 @media (max-width: 640px) {
     body {
         font-size: 1.125rem;
@@ -449,12 +473,10 @@ h3 a {
     }
 
     .hero {
-        min-height: 0;
         padding-block: 40px 0;
     }
 
     #hills {
-        flex: none;
         height: 230px;
     }
 
