@@ -72,6 +72,8 @@
 
     <main id="main">
         <section class="hero green" id="top">
+            <canvas id="grid" aria-hidden="true"></canvas>
+            <canvas id="path" aria-hidden="true"></canvas>
             <div class="wrap">
                 <h1>Ankit Poudel</h1>
                 <p class="tagline">I build Python backends and run them in production.</p>
@@ -99,15 +101,6 @@
                 </p>
             </div>
             <!-- Drawn in dots by app.js. The labels sit on the same grid of 66 by 39 dots. -->
-            <div class="path" role="img" aria-label="A request goes through Nginx to Django, which uses PostgreSQL, Redis and Celery">
-                <canvas id="path"></canvas>
-                <span style="left: 8.3%; top: 62.8%">Request</span>
-                <span style="left: 29.5%; top: 69.2%">Nginx</span>
-                <span style="left: 55.3%; top: 75.6%">Django</span>
-                <span style="left: 88.6%; top: 30.8%">PostgreSQL</span>
-                <span style="left: 88.6%; top: 62.8%">Redis</span>
-                <span style="left: 88.6%; top: 94.9%">Celery</span>
-            </div>
         </section>
 
         <section id="experience" class="wrap">

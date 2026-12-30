@@ -99,74 +99,168 @@ function dot(pen, x, y, radius, color) {
   pen.fill();
 }
 
-// The request path on a grid of 66 by 39 dots. Nodes: column, row, radius, colour.
-const GRID = { columns: 66, rows: 39 };
-const NODES = [
-  [5, 19, 2.2, "#ffffff"],
-  [19, 19, 4.6, "#a9d3b4"],
-  [36, 19, 6.7, "#f4c64f"],
-  [58, 5, 4.6, "#a9d3b4"],
-  [58, 19, 3.6, "#f08a6c"],
-  [58, 32, 3.6, "#a9d3b4"],
-];
-const NGINX = [[5, 19], [36, 19]];
-const POSTGRES = [[36, 19], [48, 19], [48, 5], [58, 5]];
-const REDIS = [[36, 19], [58, 19]];
-const CELERY = [[36, 19], [48, 19], [48, 32], [58, 32]];
-const ROUTES = [POSTGRES, REDIS, CELERY].map((end) => [...along(NGINX), ...along(end)]);
+const FAINT = "#1f4434";
+const ROUTE = "#285240";
+const PERIOD = 8000; // One request, in milliseconds
+const TRAVEL = 0.62; // Share of the period that the request is moving
+
+/** Mix two #rrggbb colours: 0 gives the first, 1 the second. */
+function mix(from, to, amount) {
+  const part = (color, i) => parseInt(color.slice(1 + i * 2, 3 + i * 2), 16);
+  return `rgb(${[0, 1, 2].map((i) => Math.round(part(from, i) + (part(to, i) - part(from, i)) * amount)).join(",")})`;
+}
 
 /** Every grid cell on a line through these corners. */
 function along(corners) {
   return corners.slice(1).flatMap(([toX, toY], i) => {
     const [x, y] = corners[i];
     const steps = Math.max(Math.abs(toX - x), Math.abs(toY - y));
-    return Array.from({ length: steps }, (_, n) => [x + ((toX - x) / steps) * n, y + ((toY - y) / steps) * n]);
+    return Array.from({ length: steps }, (_, n) => [
+      x + Math.round(((toX - x) / steps) * n),
+      y + Math.round(((toY - y) / steps) * n),
+    ]);
   });
 }
 
-/** Draw the path. A request takes 4 of every 5 seconds to reach the end of the next route. */
-function drawPath(canvas, time) {
-  const width = canvas.clientWidth;
-  const step = width / GRID.columns;
-  const cells = new Map();
-  const put = (x, y, size, color) => cells.set(`${x},${y}`, [x, y, size, color]);
+/** Place the services and routes on a grid of dots that fills the top of the page. */
+function planPath(width, height) {
+  const wide = width > 1000;
+  const step = wide ? 15 : 11;
+  const columns = Math.ceil(width / step);
+  const rows = Math.ceil(height / step);
+  const low = rows - (wide ? 6 : 18);
+  const node = (name, color, x, y, radius) => ({ name, color, x: Math.round(x * columns), y: Math.round(y), radius });
+  const nodes = wide
+    ? [
+        node("Nginx", "#a9d3b4", 0.32, low, 3.2),
+        node("Django", "#f4c64f", 0.66, rows * 0.68, 8.3),
+        node("PostgreSQL", "#a9d3b4", 0.9, rows * 0.4, 6.6),
+        node("Redis", "#f08a6c", 0.94, rows * 0.7, 4.2),
+        node("Celery", "#a9d3b4", 0.84, rows * 0.92, 4.2),
+      ]
+    : [
+        node("Nginx", "#a9d3b4", 0.15, low, 3.2),
+        node("Django", "#f4c64f", 0.47, low, 5.4),
+        node("PostgreSQL", "#a9d3b4", 0.86, low - 9, 3.2),
+        node("Redis", "#f08a6c", 0.86, low, 3.2),
+        node("Celery", "#a9d3b4", 0.86, low + 9, 3.2),
+      ];
 
-  for (const route of ROUTES) for (const [x, y] of route) if ((x + y) % 2 === 0) put(x, y, 0.26, "#5f9d7b");
-  const route = ROUTES[Math.floor(time / 5000) % ROUTES.length];
-  const head = ((time % 5000) / 4000) * route.length;
-  route.forEach(([x, y], i) => {
-    const behind = head - i;
-    if (behind >= 0 && behind < 7) put(x, y, 0.48 - behind * 0.035, "#ffffff");
+  const [nginx, django, ...stores] = nodes;
+  const turn = Math.round((nginx.x + django.x) / 2) - 2;
+  const fork = django.x + (wide ? 12 : 9);
+  const routes = stores.map((store) => {
+    const cells = along([
+      [-1, low], [turn, low], [turn, django.y], [django.x, django.y], [fork, django.y], [fork, store.y], [store.x, store.y],
+    ]);
+    // Where on the route the request reaches each service
+    const stops = new Map([nginx, django, store].map((stop) => [
+      stop,
+      cells.findIndex(([x, y]) => Math.hypot(x - stop.x, y - stop.y) <= stop.radius),
+    ]));
+    return { cells, stops };
   });
-  for (const [column, row, radius, color] of NODES) {
-    const reach = Math.floor(radius);
-    for (let y = -reach; y <= reach; y++) {
-      for (let x = -reach; x <= reach; x++) if (Math.hypot(x, y) <= radius) put(column + x, row + y, 0.4, color);
+  return { width, height, wide, step, columns, rows, nodes, routes };
+}
+
+/** A test for whether a dot is behind the words, where only faint dots belong. */
+function behindText(hero, step) {
+  const origin = hero.getBoundingClientRect();
+  const boxes = [...hero.querySelectorAll("h1, .tagline, .intro, dt, dd, .actions")].map((element) => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    return range.getBoundingClientRect();
+  });
+  return (x, y) => {
+    const left = origin.left + (x + 0.5) * step;
+    const top = origin.top + (y + 0.5) * step;
+    return boxes.some((box) => left > box.left - 14 && left < box.right + 14 && top > box.top - 8 && top < box.bottom + 8);
+  };
+}
+
+/** The still layer: faint dots everywhere, a little brighter along the routes. */
+function drawGrid(canvas, plan, covered) {
+  const { step, columns, rows, routes } = plan;
+  const onRoute = new Set(routes.flatMap(({ cells }) => cells.filter(([x, y]) => (x + y) % 2 === 0).map(String)));
+  const pen = prepare(canvas, plan.width, plan.height);
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < columns; x++) {
+      const bright = onRoute.has(`${x},${y}`) && !covered(x, y);
+      dot(pen, (x + 0.5) * step, (y + 0.5) * step, step * (bright ? 0.17 : 0.13), bright ? ROUTE : FAINT);
     }
   }
+}
 
-  canvas.style.height = `${GRID.rows * step}px`;
-  const pen = prepare(canvas, width, GRID.rows * step);
-  for (const [x, y, size, color] of cells.values()) dot(pen, (x + 0.5) * step, (y + 0.5) * step, step * size, color);
+/** The moving layer: a request, and each service lighting up as it arrives. Without a time, all are half lit. */
+function drawPath(canvas, plan, covered, time) {
+  const { width, height, wide, step, nodes, routes } = plan;
+  const pen = prepare(canvas, width, height);
+  const still = time === undefined;
+  const { cells, stops } = routes[still ? 0 : Math.floor(time / PERIOD) % routes.length];
+  const pace = (PERIOD * TRAVEL) / cells.length;
+  const head = still ? -1 : (time % PERIOD) / pace;
+  const put = (x, y, size, color) => {
+    if (!covered(x, y)) dot(pen, (x + 0.5) * step, (y + 0.5) * step, step * size, color);
+  };
+
+  cells.forEach(([x, y], i) => {
+    const behind = head - i;
+    if (behind >= 0 && behind < 10) put(x, y, 0.36 - behind * 0.02, mix(ROUTE, "#ffffff", 1 - behind / 10));
+  });
+
+  pen.font = `${wide ? 13 : 11}px "Geist Mono", monospace`;
+  pen.textAlign = "center";
+  for (const service of nodes) {
+    const since = stops.has(service) ? (head - stops.get(service)) * pace : -1;
+    const glow = still ? 0.5 : since < 0 ? 0 : Math.min(1, since / 350) * Math.max(0, 1 - since / 3600);
+    if (glow < 0.01) continue;
+    const reach = Math.floor(service.radius);
+    const color = mix(FAINT, service.color, glow * 0.85);
+    for (let y = -reach; y <= reach; y++) {
+      for (let x = -reach; x <= reach; x++) {
+        if (Math.hypot(x, y) <= service.radius) put(service.x + x, service.y + y, 0.13 + 0.23 * Math.min(1, glow * 1.6), color);
+      }
+    }
+    // The name goes under the service, or over it at the bottom edge.
+    const under = (service.y + 0.5 + service.radius) * step + 24;
+    pen.globalAlpha = Math.min(1, glow * 1.3);
+    pen.fillStyle = "#ffffff";
+    pen.fillText(
+      service.name,
+      Math.min(width - 44, Math.max(34, (service.x + 0.5) * step)),
+      under > height - 6 ? (service.y + 0.5 - service.radius) * step - 12 : under,
+    );
+    pen.globalAlpha = 1;
+  }
 }
 
 function startPath() {
   const canvas = document.getElementById("path");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    new ResizeObserver(() => drawPath(canvas, 0)).observe(canvas.parentElement);
-    return;
-  }
+  const hero = canvas.parentElement;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let plan;
+  let covered;
+  const layOut = () => {
+    plan = planPath(canvas.clientWidth, canvas.clientHeight);
+    covered = behindText(hero, plan.step);
+    drawGrid(document.getElementById("grid"), plan, covered);
+    drawPath(canvas, plan, covered, still ? undefined : performance.now());
+  };
+  layOut();
+  new ResizeObserver(layOut).observe(hero);
+  document.fonts.ready.then(layOut);
+  if (still) return;
+
   let visible = false;
   let last = 0;
   const frame = (now) => {
     if (!visible) return;
     if (now - last > 45) {
       last = now;
-      drawPath(canvas, now);
+      drawPath(canvas, plan, covered, now);
     }
     requestAnimationFrame(frame);
   };
-  drawPath(canvas, 0);
   // Rest while the path is scrolled out of view.
   new IntersectionObserver(([entry]) => {
     if (entry.isIntersecting && !visible) requestAnimationFrame(frame);
