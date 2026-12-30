@@ -66,7 +66,9 @@ async function showPosts() {
 function highlightNav() {
   const links = [...document.querySelectorAll(".site-header nav a")];
   const sections = [...document.querySelectorAll("main section")];
+  const header = document.querySelector(".site-header");
   const update = () => {
+    header.classList.toggle("at-top", window.scrollY < 8);
     // The last section is too short to reach the top of a tall window, so the page end counts as reaching it.
     const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
     const current = atEnd

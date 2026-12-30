@@ -8,6 +8,7 @@
     --mint: #a9d3b4;
     --yellow: #f4c64f;
     --coral: #f08a6c;
+    --bar: 52px;
     --serif: 'Newsreader', Georgia, serif;
     --mono: 'Geist Mono', ui-monospace, monospace;
 }
@@ -105,20 +106,28 @@ a:hover {
     z-index: 1;
     background: var(--deep);
     color: #fff;
+    transition: background-color 0.2s;
+}
+
+/* At the top of the page the dots run on behind the bar */
+.site-header.at-top {
+    background: transparent;
 }
 
 .site-header .wrap {
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
     align-items: center;
+    height: var(--bar);
 }
 
 .site-header a {
-    display: inline-block;
-    padding-block: 14px;
-    font-family: var(--mono);
-    font-size: 0.8125rem;
+    font: 0.875rem/var(--bar) var(--mono);
     text-decoration-color: transparent;
+}
+
+.site-header .brand {
+    font: 1.375rem/var(--bar) var(--serif);
 }
 
 .site-header a:hover,
@@ -129,7 +138,7 @@ a:hover {
 
 .site-header nav {
     display: flex;
-    gap: 24px;
+    gap: 28px;
 }
 
 /* Sections */
@@ -142,8 +151,9 @@ section {
     position: relative;
     display: grid;
     align-items: center;
-    min-height: min(100svh - 49px, 1060px);
-    padding-block: 28px 72px;
+    min-height: min(100svh, 1110px);
+    margin-top: calc(-1 * var(--bar));
+    padding-block: calc(var(--bar) + 28px) 72px;
 }
 
 .hero .wrap {
@@ -439,7 +449,7 @@ h3 a {
     /* No room beside the text: the path glows below it */
     .hero {
         min-height: 0;
-        padding-bottom: 350px;
+        padding-block: calc(var(--bar) + 56px) 350px;
     }
 
     .hero .intro {
@@ -450,6 +460,15 @@ h3 a {
 @media (max-width: 640px) {
     body {
         font-size: 1.125rem;
+    }
+
+    /* The menu needs the whole width, so the name stays above the headline */
+    .site-header .brand {
+        display: none;
+    }
+
+    .site-header a {
+        font-size: 0.8125rem;
     }
 
     .site-header nav {
@@ -467,7 +486,7 @@ h3 a {
     }
 
     .hero {
-        padding-top: 40px;
+        padding-top: calc(var(--bar) + 40px);
     }
 
     .figures {
@@ -503,5 +522,17 @@ h3 a {
 @media (max-width: 360px) {
     .site-header a {
         font-size: 0.75rem;
+    }
+}
+
+/* The bar already shows the name; the heading stays for screen readers */
+@media (min-width: 641px) {
+    .hero h1 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 }
