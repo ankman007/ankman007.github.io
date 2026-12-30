@@ -271,7 +271,7 @@ function startPath() {
 }
 
 function startCopy() {
-  for (const button of document.querySelectorAll(".copy button")) {
+  for (const button of document.querySelectorAll(".copy button, .prompt button")) {
     const text = button.previousElementSibling;
     button.addEventListener("click", async () => {
       try {
@@ -288,7 +288,7 @@ function startCopy() {
 }
 
 function startPicks() {
-  const question = document.querySelector(".ask .copy p");
+  const question = document.querySelector(".prompt p");
   const picks = document.querySelectorAll(".picks button");
   for (const pick of picks) {
     pick.addEventListener("click", () => {
