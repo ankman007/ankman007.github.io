@@ -447,7 +447,7 @@ h3 a {
     flex-shrink: 0;
 }
 
-/* Credits: label on the left, value on the right */
+/* Details: label on the left, value on the right */
 .credits > div {
     display: grid;
     grid-template-columns: 8rem minmax(0, 1fr);
@@ -488,6 +488,20 @@ h3 a {
 
 .site-footer {
     padding-block: 72px 40px;
+}
+
+.site-footer h2 {
+    margin: 0;
+    line-height: 1;
+}
+
+.site-footer .credits > div {
+    padding-block: 13px;
+    border-top: 1px solid var(--rule);
+}
+
+.site-footer .credits > div:last-child {
+    border-bottom: 1px solid var(--rule);
 }
 
 .end {
