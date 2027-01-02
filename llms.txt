@@ -21,7 +21,23 @@ Ankit works across the whole lifecycle, from architecture and APIs to deployment
 - [Anatomy Studio](https://anatomy-studio.ankit-poudel.com.np): Free 3D anatomy atlas for students preparing for practical exams, with guided tours and recall practice. For education only. Built with Next.js, TypeScript, PostgreSQL, Three.js and Podman.
 - [Ecommerce Store](https://ecommerce-store.ankit-poudel.com.np): Live online store with real users. Every paid order is fulfilled exactly once, even when a payment confirmation goes missing. Built with Django, MySQL, Stripe, Celery and HTMX.
 - [Profile MCP](https://mcp.ankit-poudel.com.np/): MCP server that lets ChatGPT, Claude and other AI apps look up his work, films, books and music, or book a call with him. Address: https://mcp.ankit-poudel.com.np/mcp. Built with TypeScript on Cloudflare Workers.
-- [All projects on GitHub](https://github.com/ankman007?tab=repositories): Source code for his public projects.
+- [django-tinyasr](https://pypi.org/project/django-tinyasr/): A Django model field that transcribes uploaded audio in the background. Speech recognition runs on your own machine, so no cloud API is needed. Built with Python, Django, TinyASR.
+- [Call Search](https://portfolio.ankit-poudel.com.np/projects/#call-search): A private, searchable library of phone calls. Recordings in Hindi and English are transcribed on your own computer. Search every call for a word, then click it to hear that moment. Built with Django, Celery, PostgreSQL, Redis, TinyASR. The code is private.
+- [Job Prep AI](https://github.com/ankman007/job-prep-ai): An interview preparation platform that searches 4.5 GB of career data to give structured, personalized interview insight. Built with FastAPI, LangChain, ChromaDB, TypeScript.
+- [Task Management API](https://github.com/ankman007/task-management-system-with-rbac): A task management API with role-based access control, JWT authentication, caching and background workers. Built with FastAPI, Redis, Celery, Docker.
+- [HTTP Server from Scratch](https://github.com/ankman007/http-server-from-scratch): A minimal HTTP web server built on Python sockets, without any web framework. Built with Python.
+- [Cricket Statsguru](https://github.com/ankman007/cricket-statsguru): A dashboard of interactive charts and statistics for Nepali cricket. Built with Python, Streamlit.
+- [Medium Clone](https://github.com/ankman007/medium.com-clone): A full-stack take on Medium, with a Django API and a Next.js frontend. Built with Django REST Framework, Next.js, PostgreSQL, Docker.
+- [Message Board](https://github.com/ankman007/message-board): Message boards that people subscribe to. New posts are emailed to subscribers in the background. Built with Django, Celery, Redis.
+- [Product Ingestion System](https://github.com/ankman007/product-ingestion-system): Uploads, parses and manages product data from Excel and CSV files. Built with Django.
+- [Connectify](https://github.com/ankman007/connectify): REST APIs for a social media backend. Built with FastAPI, PostgreSQL.
+- [Books API](https://github.com/ankman007/books-api-drf): A REST API for a collection of books, with filtering and pagination. Built with Django REST Framework.
+- [Hamro Notepad](https://github.com/ankman007/hamro-notepad): A lightweight notes app. Built with Flask, SQLAlchemy, Bootstrap.
+- [All projects](https://portfolio.ankit-poudel.com.np/projects/): The same list as a web page.
+
+## Publications
+
+- Search for Nepali typed in Latin letters (research in progress, no paper yet): joint research on how well search copes with the many ways people spell Nepali in Latin letters, and whether converting the text to Devanagari first helps.
 
 ## Writing
 
