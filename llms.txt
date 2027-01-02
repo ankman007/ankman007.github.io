@@ -35,6 +35,10 @@ Ankit works across the whole lifecycle, from architecture and APIs to deployment
 - [Hamro Notepad](https://github.com/ankman007/hamro-notepad): A lightweight notes app. Built with Flask, SQLAlchemy, Bootstrap.
 - [All projects](https://portfolio.ankit-poudel.com.np/projects/): The same list as a web page.
 
+## Publications
+
+- Search for Nepali typed in Latin letters (research in progress, no paper yet): joint research on how well search copes with the many ways people spell Nepali in Latin letters, and whether converting the text to Devanagari first helps.
+
 ## Writing
 
 - [Articles on Medium](https://medium.com/@ankitpoudel_): Posts on Python, Django, LangChain and LLMs.
