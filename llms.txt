@@ -41,4 +41,5 @@ Ankit works across the whole lifecycle, from architecture and APIs to deployment
 - [Letterboxd](https://letterboxd.com/ankitxo/): Films he has watched and reviewed. Also available as an [RSS feed](https://letterboxd.com/ankitxo/rss/).
 - [Chess.com](https://www.chess.com/member/lightsongthebold): Chess profile. Ratings are available as [JSON](https://api.chess.com/pub/player/lightsongthebold/stats).
 - [Instagram](https://www.instagram.com/_ankeet7/)
+- [TikTok](https://www.tiktok.com/@ankman007)
 - [Buy Me a Coffee](https://buymeacoffee.com/ankitpoudel)
