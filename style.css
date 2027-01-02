@@ -9,6 +9,7 @@
     --yellow: #f4c64f;
     --coral: #f08a6c;
     --bar: 72px;
+    --gap: 104px;
     --serif: 'Newsreader', Georgia, serif;
     --mono: 'Geist Mono', ui-monospace, monospace;
 }
@@ -20,7 +21,7 @@
 }
 
 html {
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 1rem;
 }
 
 body {
@@ -137,9 +138,17 @@ a:hover {
     gap: 28px;
 }
 
-/* Sections */
+/* Sections: the same gap above each one, and below the last */
 section {
-    padding-block: 72px;
+    padding-top: var(--gap);
+}
+
+section:last-child {
+    padding-bottom: var(--gap);
+}
+
+section > :last-child {
+    padding-bottom: 0;
 }
 
 /* The request path glows in a field of faint dots behind the text */
@@ -253,7 +262,12 @@ h3 a {
     letter-spacing: -0.005em;
 }
 
+.list .item {
+    scroll-margin-top: var(--bar);
+}
+
 .list .item:first-child {
+    padding-top: 0;
     border-top: 0;
 }
 
@@ -286,18 +300,10 @@ h3 a {
     color: var(--sage);
 }
 
-/* MCP: a green card on the white page */
-.card {
+/* MCP: a green card on the page */
+section > .card {
     padding: 56px;
     border-radius: 14px;
-}
-
-#projects {
-    padding-bottom: 32px;
-}
-
-#mcp {
-    padding-block: 0;
 }
 
 .copy {
@@ -547,7 +553,7 @@ h3 a {
 }
 
 @media (max-width: 1100px) {
-    .card {
+    section > .card {
         padding: 40px;
         column-gap: 48px;
     }
@@ -578,6 +584,7 @@ h3 a {
 
     :root {
         --bar: 60px;
+        --gap: 72px;
     }
 
     .site-header a {
@@ -594,15 +601,11 @@ h3 a {
         padding-inline: 18px;
     }
 
-    section {
-        padding-block: 48px;
-    }
-
     .hero {
         padding-top: calc(var(--bar) + 40px);
     }
 
-    .card {
+    section > .card {
         padding: 32px 18px;
     }
 
